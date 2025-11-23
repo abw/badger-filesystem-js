@@ -36,7 +36,7 @@ export class DirPath {
    * @return {Array} an array of {@link Directory} objects
    */
   initDirs(dir: DirPathSource) {
-    return splitList(dir).map( dir => fsDir(dir) )
+    return splitList(dir).map( (dir: PathSource) => fsDir(dir) )
   }
 
   /**
