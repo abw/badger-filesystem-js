@@ -1,6 +1,8 @@
 import { test, expect } from 'vitest'
 import { file, bin } from '../../src/index'
 
+type Data = { msg: string, random?: number }
+
 const thisDir = bin(import.meta.url)
 const testFiles = thisDir.dir('test-files')
 const tmpFiles = testFiles.dir('tmp')
@@ -22,7 +24,7 @@ test(
   'read data from file with pre-defined json codec',
   async () => await testFiles
     .file('hello.json', { codec: 'json' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -32,7 +34,7 @@ test(
   'read data from file with json codec defined in read() options',
   async () => await testFiles
     .file('hello.json')
-    .read({ codec: 'json' })
+    .read<Data>({ codec: 'json' })
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -43,7 +45,7 @@ test(
   async () => {
     const data = await testFiles
       .file('hello.json')
-      .read({ codec: 'json' })
+      .read<Data>({ codec: 'json' })
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -52,7 +54,7 @@ test(
   'read data from .json file with pre-defined auto codec',
   async () => await testFiles
     .file('hello.json', { codec: 'auto' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -62,7 +64,7 @@ test(
   'read data from .json file with auto codec defined in read() options',
   async () => await testFiles
     .file('hello.json')
-    .read({ codec: 'auto' })
+    .read<Data>({ codec: 'auto' })
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -72,7 +74,7 @@ test(
   async () => {
     const data = await testFiles
       .file('hello.json')
-      .read({ codec: 'auto' })
+      .read<Data>({ codec: 'auto' })
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -83,7 +85,7 @@ test(
     const data = await file(
       testFiles.path('hello.yaml'),
       { codec: 'auto'}
-    ).read()
+    ).read<Data>()
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -92,7 +94,7 @@ test(
   'read data from .jsn file with pre-defined auto codec',
   async () => await testFiles
     .file('hello.jsn', { codec: 'auto' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -109,7 +111,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.json', { codec: 'json' })
     .write({ msg: string, random: rnum })
-    .then( file => file.read() )
+    .then( file => file.read<Data>() )
     .then(
       data => {
         expect(data.msg).toBe(string)
@@ -123,7 +125,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.json', { codec: 'auto' })
     .write({ msg: string, random: rnum })
-    .then( file => file.read() )
+    .then( file => file.read<Data>() )
     .then(
       data => {
         expect(data.msg).toBe(string)
@@ -137,7 +139,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.json')
     .write({ msg: string, random: rnum }, { codec: 'json' })
-    .then( file => file.read({ codec: 'json' }) )
+    .then( file => file.read<Data>({ codec: 'json' }) )
     .then(
       data => {
         expect(data.msg).toBe(string)

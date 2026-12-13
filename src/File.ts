@@ -44,23 +44,25 @@ export class File extends Path {
    * @param {PathOptions} [options] - file configuration options
    * @param {string} [options.codec] - codec for encoding/decoding file data
    * @param {string} [options.encoding=utf8] - character encoding
-   * @return {Promise<string|unknown>} fulfills with the file content
+   * @return {Promise<T>} fulfills with the file content
    * @example
-   * file('myfile.txt').read().then( text => console.log(text) );
+   * file('myfile.txt').read<string>().then( text => console.log(text) );
    * @example
-   * file('myfile.json', { codec: 'json' }).read().( data => console.log(data) );
+   * file('myfile.json', { codec: 'json' }).read().then( data => console.log(data) );
    * @example
-   * file('myfile.json').read({ codec: 'json' }).then( data => console.log(data) );
+   * file('myfile.json').read<MyData>({ codec: 'json' }).then( data => console.log(data.name) );
    */
-  async read(options?: PathOptions): Promise<string|unknown> {
+  async read<T = unknown>(options?: PathOptions): Promise<T> {
     const { encoding, codec } = this.options(options)
     const text = await readFile(
       this.state.path as PathLike,
       { encoding } as ObjectEncodingOptions
     )
-    return codec
-      ? this.getCodec(codec).decode(text as string)
-      : text
+    return (
+      codec
+        ? this.getCodec(codec).decode(text as string)
+        : text
+    ) as T
   }
 
   /**
@@ -160,7 +162,7 @@ export class File extends Path {
    * @param {boolean} [options.recursive=false] - when used with `mkdir`, creates any intermediate directories
    * @return {Promise<File>} fulfills with the file object
    */
-  async moveFrom(source: PathSource, options: CreateOptions): Promise<File> {
+  async moveFrom(source: PathSource, options?: CreateOptions): Promise<File> {
     const srcFile = this.dir().file(source)
     const destDir = this.dir()
     await destDir.mustExist(options)
@@ -168,7 +170,7 @@ export class File extends Path {
     return this
   }
 
-  getCodec(type: string) {
+  getCodec(type: string): ReturnType<typeof codec> {
     if (type === AUTO) {
       type = this.ext().replace('.', '')
     }

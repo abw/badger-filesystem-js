@@ -3,7 +3,10 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [
-    dts()
+    dts({
+      include: ['src'],
+      entryRoot: 'src',
+    })
   ],
   build: {
     sourcemap: true,

@@ -1,6 +1,8 @@
 import { test, expect } from 'vitest'
 import { bin } from '../../src/index'
 
+type Data = { msg: string, random?: number }
+
 const thisDir = bin(import.meta.url)
 const testDir = thisDir.dir('test-files')
 
@@ -10,19 +12,19 @@ test(
     const jsonDir = testDir.dir('json-files', { codec: 'json' })
     await jsonDir
       .file('hello.json')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.json')
       )
     await jsonDir
       .file('hello.jsn')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.jsn')
       )
     await jsonDir
       .file('hello')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello')
       )
@@ -35,19 +37,19 @@ test(
     const yamlDir = testDir.dir('yaml-files', { codec: 'yaml' })
     await yamlDir
       .file('hello.yaml')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.yaml')
       )
     await yamlDir
       .file('hello.yml')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.yml')
       )
     await yamlDir
       .file('hello')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello')
       )
@@ -60,25 +62,25 @@ test(
     const autoDir = testDir.dir('auto-files', { codec: 'auto' })
     await autoDir
       .file('hello.yaml')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.yaml')
       )
     await autoDir
       .file('hello.yml')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.yml')
       )
     await autoDir
       .file('hello.json')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.json')
       )
     await autoDir
       .file('hello.jsn')
-      .read()
+      .read<Data>()
       .then(
         data => expect(data.msg).toBe('This is hello.jsn')
       )

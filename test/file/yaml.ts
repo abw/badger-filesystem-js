@@ -1,6 +1,8 @@
 import { test, expect } from 'vitest'
 import { file, bin } from '../../src/index'
 
+type Data = { msg: string, random?: number }
+
 const thisDir = bin(import.meta.url)
 const testFiles = thisDir.dir('test-files')
 const tmpFiles = testFiles.dir('tmp')
@@ -22,7 +24,7 @@ test(
   'read data from file with pre-defined yaml codec',
   async () => await testFiles
     .file('hello.yaml', { codec: 'yaml' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -32,7 +34,7 @@ test(
   'read data from file with yaml codec defined in read() options',
   async () => await testFiles
     .file('hello.yaml')
-    .read({ codec: 'yaml' })
+    .read<Data>({ codec: 'yaml' })
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -43,7 +45,7 @@ test(
   async () => {
     const data = await testFiles
       .file('hello.yaml')
-      .read({ codec: 'yaml' })
+      .read<Data>({ codec: 'yaml' })
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -52,7 +54,7 @@ test(
   'read data from .yaml file with pre-defined auto codec',
   async () => await testFiles
     .file('hello.yaml', { codec: 'auto' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -62,7 +64,7 @@ test(
   'read data from .yaml file with auto codec defined in read() options',
   async () => await testFiles
     .file('hello.yaml')
-    .read({ codec: 'auto' })
+    .read<Data>({ codec: 'auto' })
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -73,7 +75,7 @@ test(
   async () => {
     const data = await testFiles
       .file('hello.yaml')
-      .read({ codec: 'auto' })
+      .read<Data>({ codec: 'auto' })
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -84,7 +86,7 @@ test(
     const data = await file(
       testFiles.path('hello.yaml'),
       { codec: 'auto'}
-    ).read()
+    ).read<Data>()
     expect(data.msg).toBe('Hello World')
   }
 )
@@ -93,7 +95,7 @@ test(
   'read data from .yml file with pre-defined auto codec',
   async () => await testFiles
     .file('hello.yml', { codec: 'auto' })
-    .read()
+    .read<Data>()
     .then(
       data => expect(data.msg).toBe('Hello World')
     )
@@ -110,7 +112,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.yaml', { codec: 'yaml' })
     .write({ msg: string, random: rnum })
-    .then( file => file.read() )
+    .then( file => file.read<Data>() )
     .then(
       data => {
         expect(data.msg).toBe(string)
@@ -124,7 +126,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.yaml', { codec: 'auto' })
     .write({ msg: string, random: rnum })
-    .then( file => file.read() )
+    .then( file => file.read<Data>() )
     .then(
       data => {
         expect(data.msg).toBe(string)
@@ -138,7 +140,7 @@ test(
   async () => await tmpFiles
     .file('readwrite.yaml')
     .write({ msg: string, random: rnum }, { codec: 'yaml' })
-    .then( file => file.read({ codec: 'yaml' }) )
+    .then( file => file.read<Data>({ codec: 'yaml' }) )
     .then(
       data => {
         expect(data.msg).toBe(string)
