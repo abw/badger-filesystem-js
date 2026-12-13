@@ -1,8 +1,8 @@
-import Path from './Path'
+import Path from './Path.js'
 import path from 'node:path'
 import { Stats } from 'node:fs'
-import { DIRECTORY, FILE, PATH } from './Constants'
-import Directory from './Directory'
+import { DIRECTORY, FILE, PATH } from './Constants.js'
+import Directory from './Directory.js'
 
 export type PathSource = string | Path
 

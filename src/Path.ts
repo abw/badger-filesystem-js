@@ -2,7 +2,7 @@ import path from 'node:path'
 import { Stats } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { rethrow, doNothing } from '@abw/badger-utils'
-import { Logger, PathOptions, PathSource, PathState, PathType } from './types'
+import { Logger, PathOptions, PathSource, PathState, PathType } from './types.js'
 
 /**
  * Default configuration options.
