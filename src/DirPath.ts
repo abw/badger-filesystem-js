@@ -1,6 +1,6 @@
 /* v8 ignore start */
 import { splitList } from '@abw/badger-utils'
-import Directory, { dir as fsDir } from '../src/Directory.js'
+import Directory, { dir as fsDir } from './Directory.js'
 import { DirPathSource, DirPathState, PathOptions, PathSource } from './types.js'
 import File from './File.js'
 
