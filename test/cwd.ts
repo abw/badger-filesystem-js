@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { cwd } from '../src/index'
+import { cwd } from '../src/index.js'
 
 const c = cwd()
 

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { bin, dirPath } from '../../src/index'
+import { bin, dirPath } from '../../src/index.js'
 
 const thisDir = bin(import.meta.url)
 const testDir = thisDir.dir('test-files')

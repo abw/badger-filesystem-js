@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { file, bin } from '../../src/index'
+import { file, bin } from '../../src/index.js'
 
 // current directory where this script is located
 const thisDir = bin(import.meta.url)

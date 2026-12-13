@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { bin } from '../../src/index'
+import { bin } from '../../src/index.js'
 
 type Data = { msg: string, random?: number }
 

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { file } from '../src/index'
+import { file } from '../src/index.js'
 
 const p1 = file('/foo/bar')
 

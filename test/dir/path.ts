@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { dir } from '../../src/index'
+import { dir } from '../../src/index.js'
 
 test(
   'dir path',
