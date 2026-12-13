@@ -149,7 +149,7 @@ export class Path {
       return true
     }
     catch (error) {
-      return error.code === 'ENOENT'
+      return (error as NodeJS.ErrnoException).code === 'ENOENT'
         ? false
         : rethrow(error)
     }

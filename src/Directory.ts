@@ -11,7 +11,7 @@ import { CreateOptions, EmptyOptions, MkdirOptions, PathOptions, PathSource, Pat
  * directory.
  */
 export class Directory extends Path {
-  constructor(path, options={}) {
+  constructor(path: PathSource, options: PathOptions = {}) {
     super(path, options)
     this.state.type = PathType.directory
   }

@@ -1,12 +1,12 @@
 import { test, expect } from 'vitest'
-import { bin } from '../../src/index'
+import { bin, File } from '../../src/index'
 
 const thisDir = bin(import.meta.url)
 const testFiles = thisDir.dir('test-files/tmp')
 const before = testFiles.file('before.txt')
 const after = testFiles.file('after.txt')
 const final = testFiles.file('final.txt')
-let destFile
+let destFile: File
 
 test(
   'delete after.txt if it exists',
