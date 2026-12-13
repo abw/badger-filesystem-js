@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+minimumReleaseAgeExclude:
+  - '@abw/badger-codecs@1.3.2'
+  - '@abw/badger-utils@1.2.6'
