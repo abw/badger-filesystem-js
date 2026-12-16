@@ -93,10 +93,10 @@ export class Directory extends Path {
    * contents of the directory.
    * @return {Promise} fulfills with an array of {@link File} and {@link Directory} objects
    */
-  async entries(): Promise<Path[]> {
+  async entries(): Promise<(File | Directory)[]> {
     this.debug('entries()')
     const names = await this.read()
-    const entries = [ ]
+    const entries: (File | Directory)[] = [ ]
 
     for (const name of names) {
       const relpath = this.path(name)
@@ -115,23 +115,23 @@ export class Directory extends Path {
    * Returns an array of {@link File} objects for the files in the directory.
    * @return {Promise} fulfills with an array of {@link File} objects
    */
-  async files(): Promise<Path[]> {
+  async files(): Promise<File[]> {
     const entries = await this.entries()
-    return entries.filter( entry => entry.type() === PathType.file )
+    return entries.filter( entry => entry instanceof File )
   }
   /**
    * Returns an array of {@link Directory} objects for the directories in the directory.
    * @return {Promise} fulfills with an array of {@link Directory} objects
    */
-  async directories(): Promise<Path[]> {
+  async directories(): Promise<Directory[]> {
     const entries = await this.entries()
-    return entries.filter( entry => entry.type() === PathType.directory )
+    return entries.filter( entry => entry instanceof Directory )
   }
   /**
    * An alias for the {@link directories} method.
    * @return {Promise} fulfills with an array of {@link Directory} objects
    */
-  async dirs(): Promise<Path[]> {
+  async dirs(): Promise<Directory[]> {
     return this.directories()
   }
 
