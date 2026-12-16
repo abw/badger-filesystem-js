@@ -1,6 +1,6 @@
 {
   "name": "@abw/badger-filesystem",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Filesystem utilities",
   "type": "module",
   "main": "dist/badger-filesystem.cjs",
