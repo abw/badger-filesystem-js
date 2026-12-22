@@ -43,10 +43,12 @@ export class File extends Path {
    * Reads the file content.  If a `codec` has been specified then the content is decoded.
    * @param {PathOptions} [options] - file configuration options
    * @param {string} [options.codec] - codec for encoding/decoding file data
-   * @param {string} [options.encoding=utf8] - character encoding
+   * @param {string|null} [options.encoding=utf8] - character encoding.  Use `null` to read binary data as a Buffer.
    * @return {Promise<T>} fulfills with the file content
    * @example
    * file('myfile.txt').read<string>().then( text => console.log(text) );
+   * @example
+   * file('myfile.pdf').read<Buffer>({ encoding: null }).then( data => console.log(data.length) );
    * @example
    * file('myfile.json', { codec: 'json' }).read().then( data => console.log(data) );
    * @example

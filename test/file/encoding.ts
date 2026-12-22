@@ -96,3 +96,25 @@ test(
   )
 )
 
+
+// a null encoding reads the file as a Buffer
+test(
+  'a null encoding reads a Buffer',
+  async () => {
+    const data = await hello.read<Buffer>({ encoding: null })
+    expect(Buffer.isBuffer(data)).toBe(true)
+    expect(data.toString()).toBe(await hello.read<string>())
+  }
+)
+
+test(
+  'a null encoding reads binary data without corrupting it',
+  async () => {
+    const bytes = Buffer.from([0x25, 0x50, 0x44, 0x46, 0x00, 0xff, 0xfe, 0x80])
+    const dat = tmpFiles.file('binary.dat')
+    await dat.write(bytes, { encoding: null })
+    const data = await dat.read<Buffer>({ encoding: null })
+    expect(data.equals(bytes)).toBe(true)
+    await dat.delete()
+  }
+)

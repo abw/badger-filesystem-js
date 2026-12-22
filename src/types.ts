@@ -21,7 +21,7 @@ export type PathState = {
 }
 
 export type PathOptions = {
-  encoding?: string,
+  encoding?: string | null,
   codec?: string,
   debug?: boolean
 }
