@@ -173,7 +173,7 @@ export class Path {
   /**
    * Method to clear internal cache of path stats (subject to change)
    */
-  unstat(): Path {
+  unstat(): this {
     this.state.stats = undefined
     return this
   }

@@ -1,11 +1,13 @@
 import dts from 'vite-plugin-dts'
 import { defineConfig } from 'vite'
+import { writeCjsDeclarations } from './build/cjsDeclarations.js'
 
 export default defineConfig({
   plugins: [
     dts({
       include: ['src'],
       entryRoot: 'src',
+      afterBuild: writeCjsDeclarations,
     })
   ],
   build: {
@@ -17,7 +19,11 @@ export default defineConfig({
       formats: [ 'es', 'cjs']
     },
     rollupOptions: {
+      // dependencies must not be bundled, otherwise we get our own private copy
+      // of the codec registry and can't see codecs that the application adds
       external: [
+        "@abw/badger-codecs",
+        "@abw/badger-utils",
         "node:fs",
         "node:buffer",
         "node:path",

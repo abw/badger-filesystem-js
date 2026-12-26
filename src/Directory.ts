@@ -164,8 +164,11 @@ export class Directory extends Path {
    */
   async empty(options: EmptyOptions = { }): Promise<Directory> {
     this.debug('empty(%o)', options)
-    if (await this.exists() && await this.notEmpty()) {
-      await rm(this.path(), options)
+    if (await this.exists()) {
+      // remove the contents of the directory, but not the directory itself
+      for (const name of await this.read()) {
+        await rm(this.path(name), options)
+      }
     }
     return this
   }

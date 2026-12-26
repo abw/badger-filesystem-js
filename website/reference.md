@@ -72,3 +72,28 @@ Functions to create [`Directory`](directories) and [`File`](files) objects.
 |[`modified()`](path#modified)|Return the modified time|
 |[`changed()`](path#changed)|Return the changed time|
 |[`created()`](path#created)|Return the created time|
+
+## Typescript {#typescript}
+
+### Types {#types}
+
+These types are exported from the package.
+
+```ts
+import type { PathOptions, PathSource } from '@abw/badger-filesystem'
+```
+
+| Type | Definition | Used by |
+|-|-|-|
+|`PathSource`|`string \| Path`|Any argument that expects a path|
+|`PathOptions`|`{ codec?: string, encoding?: string \| null, debug?: boolean }`|`file()`, `dir()`, `read()`, `write()`, etc.|
+|`CreateOptions`|`{ create?: boolean, mkdir?: boolean, recursive?: boolean }`|`mustExist()`, `copyTo()`, `moveTo()`, etc.|
+|`DeleteOptions`|`{ force?: boolean }`|`delete()`|
+|`MkdirOptions`|`{ recursive?: boolean }`|`mkdir()`, `create()`|
+|`EmptyOptions`|`{ force?: boolean, recursive?: boolean }`|`empty()`|
+|`RmdirOptions`|`{ empty?: boolean, force?: boolean, recursive?: boolean }`|`rmdir()`, `destroy()`|
+|`DirPathSource`|`string \| PathSource[]`|`dirPath()`|
+|`PathType`|`'path' \| 'file' \| 'directory'`|`type()`|
+
+See [Getting Started](getting-started#typescript) for how to set up your
+project.

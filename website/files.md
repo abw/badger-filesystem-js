@@ -20,7 +20,7 @@ it is assumed to be relative to the current working directory.
 You can also provide an absolute path to a file.
 
 ```js
-const hello = dir('/home/abw/project123/hello.txt');
+const hello = file('/home/abw/project123/hello.txt');
 ```
 
 This function is a short cut for creating a `File` object, but you can do
@@ -46,3 +46,36 @@ import { dir } from '@abw/badger-filesystem'
 const images = dir('web/images');
 const logo = images.file('logo.png');
 ```
+
+## Typescript {#typescript}
+
+The `file()` function and `File` constructor have the same signature.
+
+```ts
+file(path: PathSource, options?: PathOptions): File
+```
+
+A [`PathSource`](reference#types) is either a string or another path object, so
+you can pass an existing `File` or `Directory` wherever a path is expected.
+
+[`PathOptions`](reference#types) describes the options.
+
+| Option | Type | Description |
+|-|-|-|
+|`codec`|`string`|[Codec](codecs) used to encode and decode the file data|
+|`encoding`|`string \| null`|Character encoding, `utf8` by default.  Use `null` for binary data|
+|`debug`|`boolean`|Print debugging messages|
+
+If you define options separately from the call then annotate them, so that
+mistakes are reported where you make them.
+
+```ts
+import { file } from '@abw/badger-filesystem'
+import type { PathOptions } from '@abw/badger-filesystem'
+
+const options: PathOptions = { codec: 'json' }
+const hello = file('hello.json', options)
+```
+
+The type of the data is specified when you [read](file-methods#typescript) the
+file, not when you create the object.

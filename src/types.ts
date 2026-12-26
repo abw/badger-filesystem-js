@@ -6,11 +6,13 @@ import Directory from './Directory.js'
 
 export type PathSource = string | Path
 
-export const enum PathType {
-  path = PATH,
-  file = FILE,
-  directory = DIRECTORY
-}
+export const PathType = {
+  path: PATH,
+  file: FILE,
+  directory: DIRECTORY
+} as const
+
+export type PathType = typeof PathType[keyof typeof PathType]
 
 export type PathState = {
   path: string,
@@ -24,6 +26,14 @@ export type PathOptions = {
   encoding?: string | null,
   codec?: string,
   debug?: boolean
+}
+
+// declared here so that our type declarations don't depend on those of
+// @abw/badger-codecs, which can't be resolved from CommonJS
+export type FileCodec = {
+  encode: (data: unknown) => string,
+  decode: (text: string) => unknown,
+  config: (config?: Record<string, unknown>) => Record<string, unknown>
 }
 
 export type DeleteOptions = {

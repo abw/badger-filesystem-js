@@ -108,3 +108,53 @@ status (e.g. mode, owner, etc) was last changed.
 Asynchronous method which resolves to a Date representing the time the file
 was created.
 
+## Typescript {#typescript}
+
+`Path` is exported, so you can use it to annotate a function that accepts
+either a file or a directory.
+
+```ts
+import { file, dir } from '@abw/badger-filesystem'
+import type { Path } from '@abw/badger-filesystem'
+
+const describe = async (path: Path) =>
+  `${path.path()} is ${await path.size()} bytes`
+
+await describe(file('hello.txt'))
+await describe(dir('web'))
+```
+
+### Path Types
+
+[`type()`](#type) returns a `PathType`, which you can compare with a string.
+
+```ts
+if (path.type() === 'file') {
+  // ...
+}
+```
+
+This doesn't narrow a `Path` to a `File` or `Directory`.  Use `instanceof` for
+that.
+
+`PathType` is the union `'path' | 'file' | 'directory'`.  There's also a
+`PathType` object if you prefer to use names, e.g. `PathType.file`.
+
+### Return Types
+
+| Method | Returns |
+|-|-|
+|`path()`, `dirname()`, `base()`, `name()`, `ext()`, `relativePath()`|`string`|
+|`parse()`|`ParsedPath` from `node:path`|
+|`stat()`|`Promise<Stats>` (`Stats` from `node:fs`)|
+|`exists()`, `isFile()`, `isDirectory()`|`Promise<boolean>`|
+|`mode()`, `size()`|`Promise<number>`|
+|`accessed()`, `modified()`, `changed()`, `created()`|`Promise<Date>`|
+|`unstat()`|`this`|
+
+`unstat()` returns the same type of object that you call it on, so you can
+chain `File` or `Directory` methods after it.
+
+```ts
+const text = await file('hello.txt').unstat().read<string>()
+```

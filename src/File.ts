@@ -4,7 +4,7 @@ import { AUTO } from './Constants.js'
 import { codec } from '@abw/badger-codecs'
 import Directory, { dir } from './Directory.js'
 import { readFile, writeFile, copyFile, rename, rm } from 'node:fs/promises'
-import { CreateOptions, DeleteOptions, PathOptions, PathSource, PathType } from './types.js'
+import { CreateOptions, DeleteOptions, FileCodec, PathOptions, PathSource, PathType } from './types.js'
 import { ObjectEncodingOptions, PathLike } from 'node:fs'
 
 /**
@@ -172,7 +172,7 @@ export class File extends Path {
     return this
   }
 
-  getCodec(type: string): ReturnType<typeof codec> {
+  getCodec(type: string): FileCodec {
     if (type === AUTO) {
       type = this.ext().replace('.', '')
     }

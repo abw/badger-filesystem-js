@@ -76,3 +76,28 @@ import { cwd } from '@abw/badger-filesystem'
 const currentDir = cwd();
 ```
 
+## Typescript {#typescript}
+
+The functions that create directory objects all return a `Directory`.
+
+```ts
+dir(path: PathSource, options?: PathOptions): Directory
+cwd(options?: PathOptions): Directory
+bin(url?: string, options?: PathOptions): Directory
+```
+
+A [`PathSource`](reference#types) is either a string or another path object.
+[`PathOptions`](reference#types) are the same as for
+[files](files#typescript), and are passed on to any files and sub-directories
+that you create from the directory.
+
+```ts
+import { dir } from '@abw/badger-filesystem'
+import type { Directory, PathOptions } from '@abw/badger-filesystem'
+
+const options: PathOptions = { codec: 'yaml' }
+const data: Directory = dir('data', options)
+```
+
+To use `import.meta.url` with `bin()`, the `module` option in your
+`tsconfig.json` must be one that supports it, such as `NodeNext` or `ESNext`.

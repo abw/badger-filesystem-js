@@ -59,7 +59,7 @@ The `path()` method returns the current path to the directory.
 const web = dir('web');
 console.log(web.path());      // => web
 
-const path = web.dir('images');
+const images = web.dir('images');
 console.log(images.path());   // => web/images
 ```
 
@@ -90,8 +90,8 @@ const exists = await web.exists();
 ## mustExist(options) {#mustExist}
 
 Asynchronous method to test if the directory exists.  If no options are
-specified then it will return `true` if the directory exists or throw an
-error if not.
+specified then it will return the directory object if the directory exists or
+throw an error if not.
 
 The `mkdir` and optionally `recursive` options can be set to instead have
 it make the directory (and any intermediate directories when `recursive` is
@@ -159,13 +159,15 @@ around [`rmdir()`](#rmdir) which defaults the `empty`, `force` and
 
 ## empty(options) {#empty}
 
-Asynchronous method to empty the directory of any files and directories.
+Asynchronous method to empty the directory of any files and directories.  The
+directory itself is not deleted.
 
 The `force` option can be specified to force the removal of files and
 directories.
 
-The `recursive` can be specified to recursively empty and delete
-sub-directories
+The `recursive` option can be specified to recursively empty and delete
+sub-directories.  Without it, `empty()` will throw an error if there are any
+sub-directories.
 
 ```js
 await dir('foo/bar').empty({ recursive: true, force: true })
@@ -187,9 +189,28 @@ Asynchronous method to read the directory and return an array of
 contents.  Only regular files and directories will be returned. Devices,
 FIFOs and sockets will be ignored.
 
-```js
+::: code-group
+```js [JavaScript]
 const entries = await dir('foo/bar').entries()
+
+for (const entry of entries) {
+  if (entry.type() === 'file') {
+    console.log(await entry.read())
+  }
+}
 ```
+```ts [TypeScript]
+import { dir, File } from '@abw/badger-filesystem'
+
+const entries = await dir('foo/bar').entries()   // (File | Directory)[]
+
+for (const entry of entries) {
+  if (entry instanceof File) {
+    console.log(await entry.read<string>())      // entry is a File
+  }
+}
+```
+:::
 
 ## files() {#files}
 
@@ -209,3 +230,38 @@ is an alias for this method.
 ```js
 const dirs = await dir('foo/bar').directories()
 ```
+
+## Typescript {#typescript}
+
+### Options
+
+| Method | Options type |
+|-|-|
+|`file()`, `dir()`, `parent()`, `up()`|`PathOptions`|
+|`mustExist(options)`|`CreateOptions`|
+|`mkdir(options)`, `create(options)`|`MkdirOptions`|
+|`rmdir(options)`, `destroy(options)`|`RmdirOptions`|
+|`empty(options)`|`EmptyOptions`|
+
+### Return Types
+
+| Method | Returns |
+|-|-|
+|`exists()`, `isEmpty()`, `notEmpty()`|`Promise<boolean>`|
+|`mustExist()`, `mkdir()`, `create()`, `rmdir()`, `destroy()`, `empty()`|`Promise<Directory>`|
+|`read()`|`Promise<string[]>`|
+|`entries()`|`Promise<(File \| Directory)[]>`|
+|`files()`|`Promise<File[]>`|
+|`directories()`, `dirs()`|`Promise<Directory[]>`|
+
+Because `mustExist()` and friends resolve to the directory, you can assign the
+result directly.
+
+```ts
+const output = await dir('tmp/output').mustExist({ create: true })
+```
+
+Use `instanceof` to narrow the type of the items returned by
+[`entries()`](#entries).  Checking `entry.type()` works at runtime but doesn't
+tell TypeScript which class you've got.  If you only want one kind then use
+[`files()`](#files) or [`directories()`](#directories).

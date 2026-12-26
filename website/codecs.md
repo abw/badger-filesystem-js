@@ -19,8 +19,9 @@ All you have to do is add the `{ codec: 'yaml' }`
 option to the `file()` function.  The `read()`
 method will then automatically decode the YAML text.
 
-```js
-import { file } from '@abw/badger'
+::: code-group
+```js [JavaScript]
+import { file } from '@abw/badger-filesystem'
 
 file('badger.yaml', { codec: 'yaml' })
   .read()
@@ -28,14 +29,30 @@ file('badger.yaml', { codec: 'yaml' })
     data => console.log(data.name, 'is a', data.animal)
   )
 ```
+```ts [TypeScript]
+import { file } from '@abw/badger-filesystem'
+
+interface Animal {
+  name: string
+  animal: string
+}
+
+file('badger.yaml', { codec: 'yaml' })
+  .read<Animal>()
+  .then(
+    data => console.log(data.name, 'is a', data.animal)
+  )
+```
+:::
 
 This prints the string "Brian is a Badger" to the console.
 
 You can also do the same thing using the `file()` method on a directory
 object.
 
-```js
-import { dir } from '@abw/badger'
+::: code-group
+```js [JavaScript]
+import { dir } from '@abw/badger-filesystem'
 
 dir('data')
   .file('badger.yaml', { codec: 'yaml' })
@@ -44,23 +61,44 @@ dir('data')
     data => console.log(data.name, 'is a', data.animal)
   )
 ```
+```ts [TypeScript]
+import { dir } from '@abw/badger-filesystem'
+
+dir('data')
+  .file('badger.yaml', { codec: 'yaml' })
+  .read<Animal>()
+  .then(
+    data => console.log(data.name, 'is a', data.animal)
+  )
+```
+:::
 
 You can also pass the `codec` option to the `read()` method.
 
-```js
+::: code-group
+```js [JavaScript]
 file('badger.yaml')
   .read({ codec: 'yaml' })
   .then(
     data => console.log(data.name, 'is a', data.animal)
   )
 ```
+```ts [TypeScript]
+file('badger.yaml')
+  .read<Animal>({ codec: 'yaml' })
+  .then(
+    data => console.log(data.name, 'is a', data.animal)
+  )
+```
+:::
 
 ## Write Data Files
 
 The `codec` option also works when writing data.
 
-```js
-import { file } from '@abw/badger'
+::: code-group
+```js [JavaScript]
+import { file } from '@abw/badger-filesystem'
 
 file('giraffe.yaml', { codec: 'yaml' })
   .write({
@@ -68,6 +106,16 @@ file('giraffe.yaml', { codec: 'yaml' })
     animal: "Giraffe",
   })
 ```
+```ts [TypeScript]
+import { file } from '@abw/badger-filesystem'
+
+file('giraffe.yaml', { codec: 'yaml' })
+  .write({
+    name:   "Gerald",
+    animal: "Giraffe",
+  } satisfies Animal)
+```
+:::
 
 You should now have a `giraffe.yaml` file containing the following:
 
@@ -94,8 +142,9 @@ file('giraffe.yaml')
 You can specify the `codec` option for a directory.  Any files created by
 that directory object will automatically use that codec.
 
-```js
-import { dir } from '@abw/badger'
+::: code-group
+```js [JavaScript]
+import { dir } from '@abw/badger-filesystem'
 
 dir('data', { codec: 'yaml' })
   .file('badger.yaml')
@@ -104,6 +153,17 @@ dir('data', { codec: 'yaml' })
     data => console.log(data.name, 'is a', data.animal)
   )
 ```
+```ts [TypeScript]
+import { dir } from '@abw/badger-filesystem'
+
+dir('data', { codec: 'yaml' })
+  .file('badger.yaml')
+  .read<Animal>()
+  .then(
+    data => console.log(data.name, 'is a', data.animal)
+  )
+```
+:::
 
 ## Auto Codec
 
@@ -113,8 +173,37 @@ will determine the codec from the file extension.  The extension must be
 extension can be in any case, e.g `yml`, `YML`, `yaml`, `YAML`, `Yaml`, etc.,
 are all recognised as YAML files.
 
-```js
+::: code-group
+```js [JavaScript]
 const data   = dir('data', { codec: 'auto' });
 const badger = await data.file('badger.yaml').read(); // uses yaml codec
 const ferret = await data.file('ferret.json').read(); // uses json codec
 ```
+```ts [TypeScript]
+const data   = dir('data', { codec: 'auto' });
+const badger = await data.file('badger.yaml').read<Animal>(); // uses yaml codec
+const ferret = await data.file('ferret.json').read<Animal>(); // uses json codec
+```
+:::
+
+## Typescript {#typescript}
+
+The examples above use this type to describe the data.
+
+```ts
+interface Animal {
+  name: string
+  animal: string
+}
+```
+
+A codec only converts between text and data.  It doesn't know about your
+types, so the type parameter passed to `read()` is an assertion rather than a
+check.  See [reading data](file-methods#typescript) for how to validate it.
+
+This also applies to the values themselves.  For example, JSON has no date
+type, so a `Date` that you write to a JSON file will be read back as a string.
+Your type should describe what is read from the file.
+
+The `codec` option is typed as a `string`, so TypeScript won't catch a
+misspelled codec name.

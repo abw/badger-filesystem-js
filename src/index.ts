@@ -1,3 +1,4 @@
+/// <reference types="node" preserve="true" />
 export * from './Constants.js'
 export * from './Directory.js'
 export * from './DirPath.js'
